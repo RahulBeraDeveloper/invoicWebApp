@@ -228,8 +228,8 @@ export default function generatePDF(
     index + 1,
     it.name,
     it.qty,
-    `₹${Number(it.price).toFixed(2)}`,
-    `₹${(it.qty * it.price).toFixed(2)}`,
+    `Rs.${Number(it.price).toFixed(2)}`,
+    `Rs.${(it.qty * it.price).toFixed(2)}`,
   ]);
 
   autoTable(doc, {
@@ -258,7 +258,7 @@ export default function generatePDF(
   doc.setFontSize(10);
   doc.setTextColor("#000");
 
-  doc.text(`Subtotal: ₹${subtotal.toFixed(2)}`, 400, finalY);
+  doc.text(`Subtotal: Rs.${subtotal.toFixed(2)}`, 400, finalY);
   finalY += 15;
 
   if (invoice.overallDiscountPercent || invoice.overallDiscountFlat) {
@@ -267,13 +267,13 @@ export default function generatePDF(
           (subtotal * invoice.overallDiscountPercent) /
           100
         ).toFixed(2)}`
-      : `Overall Discount: -₹${invoice.overallDiscountFlat}`;
+      : `Overall Discount: -Rs.${invoice.overallDiscountFlat}`;
     doc.text(discountText, 400, finalY);
     finalY += 15;
   }
 
   // reverted back to plain text (same as Subtotal/Discount)
-  doc.text(`Total Amount Due: ₹${total.toFixed(2)}`, 400, finalY);
+  doc.text(`Total Amount Due: Rs.${total.toFixed(2)}`, 400, finalY);
 
   // === Push Terms & Conditions & Sign near bottom of page ===
   const pageHeight = doc.internal.pageSize.height;
