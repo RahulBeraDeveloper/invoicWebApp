@@ -202,7 +202,7 @@ export default function generatePDF(
   doc.setTextColor("#333");
   doc.text("52/B AJSC Bose Sarani,", 400, 60);
   doc.text("Howrah -711109", 400, 75);
-  doc.text("Phone: 7003430704", 400, 90);
+  doc.text("Phone: 1234567890", 400, 90);
 
   // Divider Line (light blue)
   doc.setDrawColor(lightBlue);
